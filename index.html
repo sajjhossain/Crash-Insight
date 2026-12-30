@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crash Insight · Crash narrative research at Prairie View A&amp;M</title>
+<meta name="description" content="Explore how crash narratives can help analysts find additional contributing factors and prioritize reports for review in Austin, Texas.">
+<link rel="icon" href="mark.svg"><link rel="preload" as="image" href="city.webp">
+<link rel="stylesheet" href="style.css"><script defer src="main.js"></script></head>
+<body>
+<a class="skip" href="#main">Skip navigation</a>
+<header><div class="shell nav">
+<a class="brand" href="#overview"><img src="mark.svg" width="40" height="40" alt="">Crash Insight</a>
+<nav aria-label="Main" id="links"><a href="#overview" class="active">Overview</a><a href="#demo">Demo</a><a href="#results">Results</a><a href="#study">Study</a><a href="#team">Authors</a><a href="#citation">Citation</a></nav>
+<a class="paper" href="mailto:mhossain2@pvamu.edu" aria-label="Contact Md Sajjad Hossain"><i data-icon="mail"></i>Contact</a><button id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="links"><i data-icon="menu"></i></button>
+</div></header>
+<main id="main">
+<section class="hero" id="overview">
+<div class="shell stage">
+<div class="intro">
+<div class="eyebrow"><span class="bars"></span>TRB 2027 Annual Meeting</div>
+<h1>Crash <em>Insight</em></h1>
+<p>What can a crash narrative tell us that the checkboxes miss? Explore how analysts can find additional factors and decide which reports to review first.</p>
+<div class="actions"><a class="btn primary" href="#demo"><i data-icon="play"></i>Try the demo</a><a class="btn secondary" href="#results"><i data-icon="chart"></i>Explore results</a></div>
+<div class="byline">
+<a class="stack" href="#team" aria-label="Meet the six authors"><span class="face face0"><img alt="" src="sajjad.png" width="150" height="150"></span><span class="face face1"><img alt="" src="lin.jpeg" width="150" height="150"></span><span class="face face2"><img alt="" src="judy.jpg" width="150" height="150"></span><span class="face face3"><img alt="" src="joel.jpg" width="150" height="150"></span><span class="face face4"><img alt="" src="john.jpg" width="150" height="150"></span><span class="face face5"><img alt="" src="ramon.jpg" width="150" height="150"></span></a>
+<div><a class="name" href="https://sajjhossain.github.io/" target="_blank" rel="noopener">Md Sajjad Hossain</a> <a class="all-authors" href="#team">and 5 co-authors</a><a class="email" href="mailto:mhossain2@pvamu.edu"><i data-icon="mail"></i>Corresponding author</a></div></div>
+<div class="credit">Funded through <a href="#funding">NCIT</a>, led by <strong>Prairie View A&amp;M University</strong></div>
+</div>
+<div class="road">
+<div class="view"><canvas width="1536" height="1536" id="traffic" role="img" aria-label="Illustration of a white car entering an intersection on green and an amber car approaching from the right against a red light."></canvas></div>
+<div class="scene-controls">
+<button id="play" aria-label="Pause animation"><i data-icon="pause"></i></button>
+<span>Illustrative scenario</span><input aria-label="Scenario timeline" type="range" id="seek" min="0" max="100" step=".1" value="0"><button id="replay" aria-label="Replay animation"><i data-icon="replay"></i></button>
+</div>
+</div>
+</div>
+<div class="stats"><div class="shell numbers">
+<div><i data-icon="pin"></i><div><b>Austin, TX</b><span>Study location</span></div></div>
+<div><i data-icon="files"></i><div><b>9,154</b><span>Crash narratives</span></div></div>
+<div><i data-icon="grid"></i><div><b>8</b><span>Factor categories</span></div></div>
+<div><i data-icon="search"></i><div><b>296</b><span>Additional factors in test set</span></div></div>
+</div></div>
+</section>
+<section class="light pad" id="demo">
+<div class="shell">
+<div class="eyebrow"><span class="bars"></span>Interactive demo</div>
+<h2>Read like an analyst.</h2>
+<p class="sub">Compare the officer’s written account with the recorded factors. What else would you flag for review?</p>
+<div class="cases" role="group" aria-label="Choose an illustrative report"><button aria-pressed="true">Intersection</button><button aria-pressed="false">Rear-end crash</button><button aria-pressed="false">Left turn</button></div>
+<div class="review">
+<article class="report">
+<div class="report-head"><span><i data-icon="paper"></i>Crash report</span><small>Fictional example</small></div>
+<h3>Recorded factors</h3><div id="codes"></div>
+<h3>Officer’s narrative</h3><p id="story"></p>
+</article>
+<div class="quiz">
+<h3>Which additional factor does the narrative support?</h3><div id="answers"></div>
+<div role="status" id="feedback"></div>
+<button class="btn darkbtn" id="nextcase">Next example</button>
+</div>
+</div>
+<p class="note">These fictional examples use prepared answers. The research prototype compares predicted and recorded factors and shows whether they match fully, partially, or not at all. The review budgets and precision settings below are separate research experiments.</p>
+</div></section>
+<section id="results" class="pad">
+<div class="shell">
+<div class="eyebrow"><span class="bars"></span>Test results</div>
+<h2>Which reports would you open first?</h2>
+<p class="sub">Of the 915 test reports, 277 contained at least one additional factor. Choose how many reports you have time to read.</p>
+<div class="lab">
+<div class="budget">
+<h3>Share of reports reviewed</h3>
+<div class="choices" role="group" aria-label="Review budget"></div>
+<div class="tally" aria-live="polite"><strong id="share"></strong><p id="summary"></p></div>
+</div>
+<div class="plot"><h3>Share of all 296 additional factors in selected reports</h3><div id="compare"></div></div>
+</div>
+<p class="note">The study counted factors present in the selected reports. It did not measure analyst decisions or time saved. Random review averages 1,000 rankings.</p>
+<div class="precision">
+<div><h2>How selective should suggestions be?</h2>
+<p>Choose a setting to see how many suggestions an analyst would receive. Precision tells you how often suggestions matched the reference. Recall tells you how many of the 296 additional factors the model found.</p>
+<div role="group" class="choices" id="modes" aria-label="Precision target"><button aria-pressed="true">STANDARD</button><button aria-pressed="false">P80</button><button aria-pressed="false">P90</button></div>
+<p id="explain" class="note"></p></div>
+<div class="quality" aria-live="polite"><h3 id="issued"></h3><div id="dots" aria-hidden="true"></div><div class="legend"><span id="matched"></span><span id="other"></span></div><div class="scores" id="scores"></div></div>
+</div>
+</div></section>
+
+<section class="pad light" id="study"><div class="shell">
+<div class="eyebrow"><span class="bars"></span>TRB 106th Annual Meeting &nbsp; / &nbsp; Poster</div>
+<h2 id="title">From Crash Narratives to Analyst Review: Identifying Additional Contributing Factors Under Precision and Workload Constraints</h2>
+<div class="fullnames"><a href="#sajjad">Md Sajjad Hossain</a>, <a href="#lin">Lin Li</a>, <a href="#judy">Judy A. Perkins</a>, <a href="#joel">Joel Meyer</a>, <a href="#john">John Clary</a>, and <a href="#ramon">Ramon Gomez</a></div>
+<div class="meta">Emerging Data and AI for Safety Analysis &nbsp; · &nbsp; Washington, D.C. &nbsp; · &nbsp; January 2027 &nbsp; · &nbsp; TRBAM-27-06861</div>
+<div class="method">
+<div><h3>Abstract</h3>
+<p>Police officers record contributing factors in a set of fields and describe the crash in their own words. We studied 9,154 crash narratives from Austin, Texas, to see what analysts could learn from the details that appear only in the written account.</p>
+<p>We compared three models that read the narrative alone. After prediction, we removed factors the officer had already recorded. In the 915 test reports, we found 296 additional factors across 277 reports.</p>
+<p>The two stricter settings achieved 84.71% and 91.40% precision. When we ranked reports by confidence, the top 20% contained 54.73% of all additional factors. The top 40% contained 93.24%.</p>
+<p>A difference between the narrative and the codes gives an analyst something to check. It does not establish a reporting error.</p></div>
+<figure><button class="figure-open" aria-label="Enlarge the annotation diagram" aria-haspopup="dialog"><img loading="lazy" src="annotation.png" width="1437" height="996" alt="An annotator labels narratives without seeing the codes. A safety specialist helps resolve flagged cases. The resulting labels train the models."><span><i data-icon="expand"></i>Enlarge diagram</span></button><figcaption>How the team assigned contributing factors to crash narratives.</figcaption></figure></div>
+<details><summary>How the team labeled the reports</summary>
+<p>An annotator read each narrative without seeing the structured fields. When the evidence was unclear, the annotator flagged the report. The annotator and a transportation safety specialist then reviewed the narrative and codes together. Unflagged reports kept their original labels.</p>
+<p>The team used these final labels to train and evaluate the models. The structured fields were used after prediction to filter out factors already recorded. Seven of the eight categories could be compared with the codes. The mapping did not cover access-related crashes.</p></details>
+<details><summary>Compare the narrative models</summary>
+<p>TextCNN achieved the highest average scores across the three training runs. The table shows the mean and standard deviation for each configuration.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Narrative model scores"><table>
+<thead><tr><th>Model</th><th>Macro-F1</th><th>Micro-F1</th><th>Jaccard</th><th>Micro AUC</th></tr></thead><tbody>
+<tr><th>M0 · TextCNN</th><td>0.7260 ± 0.0076</td><td>0.7824 ± 0.0051</td><td>0.7665 ± 0.0056</td><td>0.9707 ± 0.0004</td></tr>
+<tr><th>M1 · Label-wise attention</th><td>0.6903 ± 0.0136</td><td>0.7563 ± 0.0168</td><td>0.7306 ± 0.0145</td><td>0.9646 ± 0.0020</td></tr>
+<tr><th>M2 · Attention with asymmetric loss</th><td>0.5827 ± 0.0630</td><td>0.7000 ± 0.0562</td><td>0.6746 ± 0.0597</td><td>0.9507 ± 0.0076</td></tr>
+</tbody></table></div>
+<p>After this comparison, the team averaged the probabilities from three TextCNN runs. The resulting ensemble, M0-E, scored 0.7397 on Macro-F1 and 0.7928 on Micro-F1. It supplied the scores for the precision and review experiments.</p></details>
+<details><summary>What the ranking can tell us</summary>
+<p>The ranking uses the highest score among a report’s eligible suggestions. In the test set, 404 reports had at least one such suggestion. All others received a score of zero. The comparison focuses on budgets through 40% so that tied zero scores do not drive the findings.</p>
+<p>Reporting practices vary by jurisdiction. Evaluating this method in another city and observing analysts at work would help establish how well it transfers.</p></details>
+<details><summary>Related research</summary><p><a href="https://doi.org/10.32473/flairs.39.1.141831" target="_blank" rel="noopener">Domain-adapted NLP for multi-label crash narrative classification under extreme class imbalance</a> · FLAIRS 2026</p><p><a href="https://doi.org/10.18653/v1/2026.law-main.18" target="_blank" rel="noopener">When Ground Truth Disagrees</a> · LAW at ACL 2026</p></details>
+</div></section>
+<section id="team" class="pad light"><div class="shell">
+<div class="eyebrow"><span class="bars"></span>Research team</div>
+<h2>Meet the authors</h2>
+<div class="profiles"><article id="sajjad" class="bio"><span class="face face0"><img alt="" src="sajjad.png" width="150" height="150"></span><h3><a href="https://sajjhossain.github.io/" target="_blank" rel="noopener">Md Sajjad Hossain</a></h3><div>Graduate Student, Computer Science</div><div>Prairie View A&amp;M University</div><a class="corresponding" href="mailto:mhossain2@pvamu.edu" aria-label="Email Md Sajjad Hossain, corresponding author"><i data-icon="mail"></i>Corresponding author</a></article><article id="lin" class="bio"><span class="face face1"><img alt="" src="lin.jpeg" width="150" height="150"></span><h3>Lin Li</h3><div>Professor, Computer Science</div><div>Prairie View A&amp;M University</div></article><article id="judy" class="bio"><span class="face face2"><img alt="" src="judy.jpg" width="150" height="150"></span><h3><a href="https://ncit.pvamu.edu/leadership/" target="_blank" rel="noopener">Judy A. Perkins</a></h3><div>Professor and Director, NCIT</div><div>Prairie View A&amp;M University</div></article><article id="joel" class="bio"><span class="face face3"><img alt="" src="joel.jpg" width="150" height="150"></span><h3>Joel Meyer</h3><div>Transportation Safety Officer</div><div>Austin Transportation and Public Works</div></article><article id="john" class="bio"><span class="face face4"><img alt="" src="john.jpg" width="150" height="150"></span><h3><a href="https://austinmobility.io/about" target="_blank" rel="noopener">John Clary</a></h3><div>Platform Manager, Vision Zero</div><div>Austin Transportation and Public Works</div></article><article id="ramon" class="bio"><span class="face face5"><img alt="" src="ramon.jpg" width="150" height="150"></span><h3>Ramon Gomez</h3><div>Program Manager</div><div>Austin Transportation and Public Works</div></article></div>
+<div class="author-contact"><div><i data-icon="mail"></i><div><strong>Questions about the research?</strong><br>Contact Md Sajjad Hossain, corresponding author.</div></div><a class="btn darkbtn" href="mailto:mhossain2@pvamu.edu">mhossain2@pvamu.edu</a></div>
+</div></section>
+<section id="citation" class="pad"><div class="shell">
+<div class="eyebrow"><span class="bars"></span>Citation</div>
+<div class="cite-head"><h2>Cite this work</h2><div class="cite-controls"><div role="group" aria-label="Citation format"><button aria-pressed="true">BibTeX</button><button aria-pressed="false">Plain text</button></div><button class="btn primary" id="copy" aria-live="polite"><i data-icon="copy"></i><span>Copy BibTeX</span></button></div></div>
+<pre id="cite" tabindex="0">@misc{hossain2027crashinsight,
+  title = {From Crash Narratives to Analyst Review: Identifying Additional Contributing Factors Under Precision and Workload Constraints},
+  author = {Hossain, Md Sajjad and Li, Lin and Perkins, Judy A. and Meyer, Joel and Clary, John and Gomez, Ramon},
+  year = {2027},
+  howpublished = {Poster accepted for the 106th Transportation Research Board Annual Meeting, Washington, DC},
+  note = {TRBAM-27-06861}
+}</pre>
+</div></section>
+<section class="light" id="funding"><div class="shell">
+<div class="sponsors"><a href="https://ncit.pvamu.edu/about/" target="_blank" rel="noopener"><img loading="lazy" src="ncit.png" width="1846" height="484" alt="National Center for Infrastructure Transformation"></a><a href="https://www.pvamu.edu/" target="_blank" rel="noopener"><img loading="lazy" src="pvamu.webp" width="250" height="251" alt="Prairie View A&amp;M University"></a></div>
+<div><h3>Funding and collaboration</h3>
+<p>The U.S. Department of Transportation funded this research through the <a href="https://ncit.pvamu.edu/about/" target="_blank" rel="noopener">National Center for Infrastructure Transformation (NCIT)</a>, led by Prairie View A&amp;M University. Austin Transportation and Public Works contributed expertise in crash reporting and safety analysis.</p>
+<p class="note">The views and conclusions are those of the authors and do not necessarily represent the policies or endorsements of the U.S. Government.</p>
+<details class="sources"><summary>Photo credits</summary><p>Md Sajjad Hossain and Lin Li · SemSOAP project. Judy A. Perkins · <a href="https://ncit.pvamu.edu/leadership/">NCIT leadership</a>. Joel Meyer · <a href="https://www.texaspedsafety.org/wp-content/uploads/2023/08/PedestrianSafetyForum23-FINAL-Program.pdf#page=9">Texas Pedestrian Safety Forum</a>. John Clary · <a href="https://austinmobility.io/about">Austin Transportation and Public Works</a>. Ramon Gomez · <a href="https://www.socialworkcareers.net/2023-conference">CCDSWE 2023 conference</a>.</p></details>
+</div></div></section>
+</main>
+<footer><div class="shell"><a href="#overview" class="brand"><img src="mark.svg" width="34" height="34" alt="">Crash Insight</a><a href="mailto:mhossain2@pvamu.edu">Contact the corresponding author</a><a href="#overview">Back to top</a></div></footer>
+<dialog aria-label="Annotation diagram"><form method="dialog"><button class="close" aria-label="Close diagram"><i data-icon="close"></i></button></form>
+<img src="annotation.png" width="1437" height="996" alt="Three layers of annotation, from structured codes to narrative labels and adjudication.">
+<a href="annotation.png" target="_blank" rel="noopener">Open full-size image</a>
+</dialog></body></html>
